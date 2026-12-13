@@ -43,41 +43,27 @@ I'm a Robotics Software Engineer focused on developing ROS 2-based mobile roboti
 
 ---
 
-## 🤖 Robotics Projects & Roadmap
+## Selected projects
 
-### 🚗 1. Physical Differential-Drive Robot with ROS 2 & micro-ROS *(Current Project)*
+### Project Marie · Stage 1: Anilo, the differential-drive robot
 
-I'm developing a physical differential-drive robot to apply my ROS 2 knowledge to real hardware and gain practical experience with robot integration.
+I'm building Anilo to take my ROS 2 work from simulation onto real hardware. I verified that ROS 2 Jazzy receives test messages from the ESP32 over micro-ROS.
 
-- Developing low-level motor and sensor interfaces using **ESP32-WROOM-32 and micro-ROS**.
-- Controlling two N20 encoder motors through the **TB6612FNG motor driver**.
-- Integrating wheel encoders, an **MPU6050 IMU, VL53L0X ToF sensor, and ultrasonic sensor**.
-- Working on motor control, encoder-based odometry, and sensor data acquisition.
-- Connecting hardware interfaces with ROS 2 and extending the system towards **sensor fusion and state estimation using robot_localization and EKF**.
-- Testing and debugging the system, with a focus on reliable communication and predictable robot behaviour.
+On the bench, Motor A ran forward and in reverse and stopped on command with its wheel off the bench. Motor B, encoder feedback and floor driving are still to be tested.
 
-The development will progress from basic motor control and sensor integration to odometry, state estimation, and more advanced robotics capabilities. Gazebo simulation will also be used for validation and comparison with the physical robot.
+[Build journal](https://preetbandgar.github.io/projects/physical-differential-drive-robot.html#build-journal) · [Watch the bench test](https://preetbandgar.github.io/projects/physical-differential-drive-robot.html#motor-a-bench-video)
 
-### 🛰️ 2. Cloud Fleet Management & Monitoring *(Planned)*
+### TurtleBot3 navigation and SLAM
 
-The next step is to extend the robot software into a cloud-connected system for managing multiple mobile robots.
+In Gazebo, I ran seven Nav2 tests after the robot repeatedly got stuck at a 0.81 m doorway. It cleared the doorway in the final run, after I changed the footprint and split the route into four waypoints. The run doesn't tell me which change made the difference on its own.
 
-- Connecting ROS 2 robots to cloud services using **MQTT and AWS IoT Core**.
-- Developing backend services using **Python, FastAPI, and PostgreSQL**.
-- Implementing telemetry, remote monitoring, and mission management.
-- Exploring task allocation and coordination between multiple robots.
+[Case study and final run](https://preetbandgar.github.io/projects/turtlebot3-autonomous-navigation.html)
 
-### ☁️ 3. Production Cloud Robotics Platform *(Long-term Plan)*
+### What's next for Project Marie
 
-Building on the fleet management system, this project will focus on the software infrastructure needed to operate and monitor robotics systems reliably.
+I'll test the second motor and both encoders before moving on to odometry. Later, I plan to send telemetry over MQTT to AWS IoT Core and measure how long it takes to resume after a disconnect. Motor control and stopping will stay on the robot. Fleet monitoring and deployment tooling are longer-term ideas.
 
-- Containerizing robotics and backend applications using **Docker**.
-- Setting up automated builds and testing with **GitHub Actions CI/CD**.
-- Exploring secure communication using **SROS2**.
-- Adding monitoring and observability using **Prometheus and Grafana**.
-- Improving logging, diagnostics, deployment, and system reliability.
-
-The goal is to develop these projects as connected stages of a larger robotics system, with each project building on the work completed in the previous one.
+[Portfolio](https://preetbandgar.github.io/)
 
 ---
 
