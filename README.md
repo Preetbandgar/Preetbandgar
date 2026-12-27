@@ -49,19 +49,27 @@ I'm a Robotics Software Engineer focused on developing ROS 2-based mobile roboti
 
 I'm building Anilo to take my ROS 2 work from simulation onto real hardware. I verified that ROS 2 Jazzy receives test messages from the ESP32 over micro-ROS.
 
-On the bench, Motor A ran forward and in reverse and stopped on command with its wheel off the bench. Motor B, encoder feedback and floor driving are still to be tested.
+Both motors have run forward and in reverse on the bench, and both encoders counted when I turned the wheels by hand. The parts are now placed on the chassis without soldering, and both pan-tilt servos move. Floor testing is still ahead.
 
 [Build journal](https://preetbandgar.github.io/projects/physical-differential-drive-robot.html#build-journal) · [Watch the bench test](https://preetbandgar.github.io/projects/physical-differential-drive-robot.html#motor-a-bench-video)
 
 ### TurtleBot3 navigation and SLAM
 
-In Gazebo, I ran seven Nav2 tests after the robot repeatedly got stuck at a 0.81 m doorway. It cleared the doorway in the final run, after I changed the footprint and split the route into four waypoints. The run doesn't tell me which change made the difference on its own.
+In Gazebo, I ran seven Nav2 tests after the robot repeatedly got stuck at a 0.81 m doorway. It cleared the doorway in the final run, after I changed the footprint and split the route into four waypoints.
 
 [Case study and final run](https://preetbandgar.github.io/projects/turtlebot3-autonomous-navigation.html)
 
+### DevOps on AWS
+
+- Deployed the OpenTelemetry demo to Amazon EKS using Terraform, Kubernetes, GitHub Actions and Argo CD.
+- Practised Jenkins, Docker and Kubernetes deployment on a Java application, following a tutorial.
+
 ### What's next for Project Marie
 
-I'll test the second motor and both encoders before moving on to odometry. Later, I plan to send telemetry over MQTT to AWS IoT Core and measure how long it takes to resume after a disconnect. Motor control and stopping will stay on the robot. Fleet monitoring and deployment tooling are longer-term ideas.
+First I'll finish the wiring, drive Anilo on the floor and add odometry.
+
+- **Stage 2 (planned):** send robot status to AWS IoT Core over MQTT, with a dashboard, alerts and a certificate for the robot. Motor control and stopping stay on the robot.
+- **Stage 3 (planned):** send tasks from the cloud, run one real and two simulated robots together, and release updates with Docker and CI, with rollback.
 
 [Portfolio](https://preetbandgar.github.io/)
 
